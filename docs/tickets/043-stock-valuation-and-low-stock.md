@@ -25,7 +25,7 @@ Show what stock is worth on any date, and which products need reordering.
 - [ ] The query uses an index on (product, location, business date) so it can meet the §8 target, which is checked in 052.
 
 ## Required tests
-- Integration (PostgreSQL, Testcontainers): the worked example through the real posting use cases, with exact decimals for both dates.
+- Integration (PostgreSQL): the worked example through the real posting use cases, with exact decimals for both dates.
 - Integration: the time-zone boundary case above.
 - Integration: RPT-1 — valuation(to) = valuation(from − 1 day) + inbound cost − outbound cost for a mixed dataset.
 - Integration: low stock includes qty = reorder level and excludes inactive products; the pack-unit display is correct for factor 120/10/1.

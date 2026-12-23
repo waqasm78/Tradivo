@@ -34,7 +34,7 @@ POS-7, POS-8, POS-9, POS-11, CLAUDE.md "Offline POS"
 
 ## Required tests
 - Unit: queue state transitions, backoff schedule, number series continuity after a simulated restart.
-- Integration (PostgreSQL, Testcontainers): replaying the same GUID 3 times posts once and returns
+- Integration (PostgreSQL): replaying the same GUID 3 times posts once and returns
   the identical result; a sale at `2026-12-31T19:30:00Z` gets business date `2027-01-01`, and one at
   `2026-12-31T18:59:59Z` gets `2026-12-31`; an offline bill with credit becomes a `SyncException`.
 - Browser (Playwright): go offline → sell 3 bills → close and reopen the browser → the queue still holds 3 →

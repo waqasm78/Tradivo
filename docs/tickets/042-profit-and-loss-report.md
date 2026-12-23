@@ -35,7 +35,7 @@ A P&L for any date range that is exact to the paisa and provably reconciles with
       value at `12-31` (5,665.00 = 103 × 55.0000).
 
 ## Required tests
-- Integration (PostgreSQL, Testcontainers): build the worked example **through the real posting use cases**
+- Integration (PostgreSQL): build the worked example **through the real posting use cases**
   and assert every term with exact decimals; assert both RPT-1 identities.
 - Integration: Asia/Karachi boundary — an expense at `2026-12-31T19:30:00Z` is excluded from December and included in January.
 - Integration: a reversed expense nets to 0 inside the period; a reversal in the next period shows as negative there.

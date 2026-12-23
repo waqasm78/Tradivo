@@ -24,7 +24,7 @@ FIN-1, FIN-2, PAR-4, DOC-1–DOC-6, AUD-1, §4
 
 ## Required tests
 - Unit: validation (amount 0 rejected, 1,234.567 rejected, 1,234.56 accepted; missing reference on Card rejected).
-- Integration (PostgreSQL, Testcontainers): post → number `EX-000001`, then a second → `EX-000002`; a reversal
+- Integration (PostgreSQL): post → number `EX-000001`, then a second → `EX-000002`; a reversal
   produces a linked reversal, and a second reversal attempt is rejected (DOC-4).
 - Integration: linking to an open shift succeeds; linking to a closed shift is rejected; linking a Card expense is rejected.
 - Integration: authorization — Cashier/Storekeeper get 403; Accountant succeeds.

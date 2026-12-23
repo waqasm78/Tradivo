@@ -25,7 +25,7 @@ INV-5, IMP-5, DOC-1, DOC-2, DOC-5, DOC-6; AUD-1.
 - [ ] UI: list (number/draft, date, status, total value with `Costs.View`), editor with product search, post button with a confirmation.
 
 ## Required tests
-- Integration (Web.Tests/Application.Tests, Testcontainers): post creates movements with exact base quantities and costs from both examples.
+- Integration (Web.Tests/Application.Tests, PostgreSQL): post creates movements with exact base quantities and costs from both examples.
 - Integration: posting for a product with an existing movement is rejected and the whole document stays draft, with no number used.
 - Integration: posted document update/delete rejected at the use case level.
 - Integration: import 3 rows → 1 draft with 3 lines; import with an unknown SKU shows a row error and no draft.

@@ -27,7 +27,7 @@ with real-PostgreSQL integration tests.
 - [ ] A test asserts the model has no pending changes: `dotnet ef migrations has-pending-model-changes`, or the equivalent `context.Database.HasPendingModelChanges()`, is false.
 
 ## Required tests
-- Integration (Data.Tests, Testcontainers): commit on success; rollback on failed `Result`; rollback on exception; nested join.
+- Integration (Data.Tests, PostgreSQL): commit on success; rollback on failed `Result`; rollback on exception; nested join.
 - Integration: xmin concurrency conflict; UTC round trip.
 - Unit: decimal-precision convention test fails on a deliberately unconfigured test entity (in a test-only model).
 - Integration: pending-model-changes guard.

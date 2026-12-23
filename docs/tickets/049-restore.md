@@ -26,7 +26,7 @@ ADM-3, ADM-4, §8 Backup, POS-8, AUD-1
 - [ ] An `AuditEntry` for the restore is written in the restored database, plus a log line with the backup name and result. (AUD-1)
 
 ## Required tests
-- Integration (PostgreSQL, Testcontainers) **restore into a throwaway DB**: data A → backup → add data B → restore → only A exists; the safety backup file exists.
+- Integration (PostgreSQL) **restore into a throwaway DB**: data A → backup → add data B → restore → only A exists; the safety backup file exists.
 - Integration: wrong password → rejected; mismatched file name → rejected; Manager → 403.
 - Integration: a corrupted backup file → DB unchanged (row counts equal before and after), maintenance off.
 - Integration: during maintenance, the sync API returns 503 and a back-office page returns the maintenance page.

@@ -26,7 +26,7 @@ ADM-2, §7, POS-10, §4
 - [ ] A Cashier sees no cost or financial figures. The dashboard loads in ≤ 2 s at §2 scale (checked in 052).
 
 ## Required tests
-- Integration (PostgreSQL, Testcontainers): tile values equal the 043/044 report results for the same data.
+- Integration (PostgreSQL): tile values equal the 043/044 report results for the same data.
 - Integration: a sale at `2026-12-31T19:30:00Z` counts on the 2027-01-01 dashboard, not 2026-12-31.
 - Integration: backup tile red after a failure and after 26 h without success; green after a success.
 - bUnit: per-role tile visibility (Admin, Manager, Cashier, Storekeeper, Accountant).

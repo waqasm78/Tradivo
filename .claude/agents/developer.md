@@ -32,7 +32,7 @@ previous attempt. Read before writing any code:
    - `dotnet test Tradivo.slnx`, with every test passing, including tests that existed before your change
    - `dotnet format Tradivo.slnx --verify-no-changes`
    Fix and rerun until all three are green. If something outside your control blocks a step
-   (missing SDK, Docker not running), report it as unverified. Never claim it passed.
+   (missing SDK, PostgreSQL not running, `TRADIVO_TEST_DB` not set), report it as unverified. Never claim it passed.
 5. **Self-check** your diff against each acceptance criterion and each `CLAUDE.md` domain rule.
    Every criterion should map to a test or a named reason why it can't be tested.
 

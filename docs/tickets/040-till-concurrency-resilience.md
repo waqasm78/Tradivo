@@ -27,7 +27,7 @@ duplicate bills or lost sales. Fix any defect the tests expose.
 - [ ] Browser tests are tagged `Category=Browser`, and the run command is documented in the test project README.
 
 ## Required tests
-- Integration (PostgreSQL, Testcontainers, real HTTP via `WebApplicationFactory`, parallel `Task`s) for each concurrency case above.
+- Integration (PostgreSQL, real HTTP via `WebApplicationFactory`, parallel `Task`s) for each concurrency case above.
 - Integration with a fault-injecting decorator around the posting transaction for the mid-posting failure.
 - Browser (Playwright): cart reload recovery; kill the browser process with 2 queued bills → restart → both upload once.
 

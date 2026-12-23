@@ -29,7 +29,7 @@ POS-10, INV-4, DOC-2, DOC-5, AUD-1
 - [ ] On its next sync the till shows the bill's new status (`Posted` or `Written off`).
 
 ## Required tests
-- Integration (PostgreSQL, Testcontainers): an offline sale of 5 when 3 are available becomes an exception
+- Integration (PostgreSQL): an offline sale of 5 when 3 are available becomes an exception
   and the balance stays 3; a stock adjustment of +2 then Post → balance 0, exactly one posting, business date = sale date.
 - Integration: Write off → zero movements and ledger entries; reason required.
 - Integration: concurrent resolution, where exactly one succeeds.

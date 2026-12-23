@@ -28,7 +28,7 @@ DOC-1, DOC-2, DOC-3, DOC-4, DOC-5, DOC-6; INV-3, INV-4; `CLAUDE.md` Documents.
 - [ ] Writes `AuditEntry` for the reversal and for the original's status change. Reversal numbers are gapless per DOC-6.
 
 ## Required tests
-- Integration (Testcontainers): both examples with exact balances; reversal and original linked both ways.
+- Integration (PostgreSQL): both examples with exact balances; reversal and original linked both ways.
 - Integration: double reversal rejected; reversing a reversal rejected; reversing a draft rejected.
 - Integration: Storekeeper gets 403; a reason of < 5 chars rejected; date before the original rejected.
 - Integration: a reversal rejected for stock leaves the original `Posted` and consumes no `RV` number.

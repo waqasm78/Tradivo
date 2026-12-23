@@ -33,7 +33,7 @@ Prove every §8 performance target at §2 scale with a repeatable benchmark, and
       `dotnet test --filter Category=Performance` (documented).
 
 ## Required tests
-- The performance suite itself, against the seeded PostgreSQL (Testcontainers restoring the saved dump).
+- The performance suite itself, against the seeded PostgreSQL (a throwaway database restored from the saved dump with `pg_restore`).
 - The full regular suite (`dotnet test Tradivo.slnx`) still passes after every fix.
 - The seed tool's invariant assertions (balances = movement sums, no negatives, ledger balances = entry sums).
 

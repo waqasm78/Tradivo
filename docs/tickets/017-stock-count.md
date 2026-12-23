@@ -24,7 +24,7 @@ INV-8, INV-6 (`CountCorrection`), INV-7.
 - [ ] Finished/cancelled counts are read-only. Finishing writes an `AuditEntry`.
 
 ## Required tests
-- Integration (Testcontainers): count with increase, decrease and equal products → draft with exactly 2 lines and the right directions/quantities.
+- Integration (PostgreSQL): count with increase, decrease and equal products → draft with exactly 2 lines and the right directions/quantities.
 - Integration: multi-unit entry sums correctly; fractional kg counts (2.350 kg) accepted; 1.5 box rejected.
 - Integration: never-entered products, "treat as 0" option → decrease to 0 line.
 - Integration: finishing doesn't change any balance (no movements written).

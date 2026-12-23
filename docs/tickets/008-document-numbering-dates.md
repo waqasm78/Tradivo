@@ -22,7 +22,7 @@ DOC-5, DOC-6; DOC-2 (one transaction).
 - [ ] A unique DB index on (type, location, number) backs the counter.
 
 ## Required tests
-- Integration (Data.Tests, Testcontainers): 20 parallel transactions each take a number and commit. Result: numbers 1..20, no duplicates, no gaps.
+- Integration (Data.Tests, PostgreSQL): 20 parallel transactions each take a number and commit. Result: numbers 1..20, no duplicates, no gaps.
 - Integration: take a number then roll back; the next committed number is the same one.
 - Integration: 10 parallel, 3 of which roll back → committed numbers are exactly 1..7.
 - Unit: date rule matrix (today / yesterday with and without permission / tomorrow) with a fake clock at the midnight boundary.

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 updated: 2026-12-23
 ---
 
@@ -11,6 +11,9 @@ and hold the live `status` and `attempts`; this file is only the order and the m
 
 **Ordering principle:** the stock and money engine (phase 3) is built and proven before any
 document that moves stock or money uses it. Every later phase reuses it, never re-implements it.
+
+**Workflow:** after each ticket passes build, tests and review, commit it on `main` as one commit
+(`feat(NNN): <title>`), so each ticket's diff stays reviewable and reversible (user decision, 2026-12-23).
 
 ## Phases and tickets
 

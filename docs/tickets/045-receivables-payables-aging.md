@@ -27,7 +27,7 @@ PAR-2, PAR-5, PAR-6, IMP-6, §7 Aging
 - [ ] Parties with a zero balance are hidden by default (toggle to show). Needs `Reports.Financial`.
 
 ## Required tests
-- Integration (PostgreSQL, Testcontainers): the worked example through the real posting and payment use
+- Integration (PostgreSQL): the worked example through the real posting and payment use
   cases; the balance equals the ledger sum; exact decimals.
 - Integration: bucket boundaries at 30/31/90/91 days.
 - Integration: an as-of date before a payment's allocation shows the full invoice amount unpaid.

@@ -25,7 +25,7 @@ INV-9, INV-1; §4 `Costs.View`, `Catalog.View`.
 - [ ] Read-only queries use `AsNoTracking`; no writes.
 
 ## Required tests
-- Integration (Testcontainers): post the 014 worked-example sequence via test documents; the stock card rows match the table exactly, including opening row values for a `from` after step 2 (15 @ 110.0000).
+- Integration (PostgreSQL): post the 014 worked-example sequence via test documents; the stock card rows match the table exactly, including opening row values for a `from` after step 2 (15 @ 110.0000).
 - Integration: Cashier sees quantities but the markup contains no cost values; Storekeeper sees costs.
 - Unit: pack-unit breakdown formatting (365 → 3 carton 0 box 5 pc; fractional kg shows `2.350 kg`).
 

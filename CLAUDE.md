@@ -16,7 +16,8 @@ Run `/build-pos` to create or continue them.
 - Back office: Blazor Server (interactive server render mode)
 - POS till: Blazor WebAssembly PWA (works offline), talks to the server over a versioned HTTP API
 - Auth: ASP.NET Core Identity, role + policy based authorization
-- Excel: ClosedXML. Logging: Serilog. Tests: xUnit, Shouldly, NSubstitute, Testcontainers (PostgreSQL)
+- Excel: ClosedXML. Logging: Serilog. Tests: xUnit, Shouldly, NSubstitute, local PostgreSQL 17
+- PostgreSQL runs natively on Windows (no Docker/WSL on this machine), as a Windows service on port 5432
 - Licence trap: MediatR 13+, AutoMapper 15+, FluentAssertions 8+, EPPlus and MassTransit 9+ are
   commercial. Use plain handlers, manual mapping, Shouldly and ClosedXML instead. Check the licence
   before adding any package.
@@ -100,7 +101,12 @@ tests/Tradivo.*.Tests       one test project per src project; Data/Web use real 
 - EF: configurations via `IEntityTypeConfiguration<T>`, no lazy loading, `AsNoTracking()` for reads,
   optimistic concurrency (`xmin`) on editable aggregates.
 - Tests: Domain rules get unit tests; posting, costing, stock and ledger flows get integration
-  tests against real PostgreSQL (Testcontainers). Money/stock tests assert exact decimals.
+  tests against real PostgreSQL. Money/stock tests assert exact decimals.
+- Integration test databases: the shared fixture in `tests/Tradivo.Testing` migrates a template
+  database `tradivo_test_tpl_<runId>` once per run. Each test class gets its own copy
+  (`CREATE DATABASE … TEMPLATE …`) and drops it afterwards. Tests never touch the dev database and never share data.
+  The connection comes from the `TRADIVO_TEST_DB` environment variable. If it's missing, integration tests fail
+  with a clear message; they never silently skip.
 - Names in code match the PRD glossary. Small focused classes; no speculative abstractions.
 
 ## Security standards
@@ -120,13 +126,17 @@ tests/Tradivo.*.Tests       one test project per src project; Data/Web use real 
 
 ```bash
 dotnet tool restore                          # installs dotnet-ef from the local tool manifest
-docker compose up -d db                      # local PostgreSQL (Docker Engine or Podman)
 dotnet build Tradivo.slnx
-dotnet test Tradivo.slnx                     # integration tests need Docker/Podman running
+dotnet test Tradivo.slnx                     # needs PostgreSQL running and TRADIVO_TEST_DB set
 dotnet format Tradivo.slnx --verify-no-changes
 dotnet run --project src/Tradivo.Web
 dotnet ef migrations add <Name> -p src/Tradivo.Data -s src/Tradivo.Web
 ```
+
+Local database: role `tradivo_dev` (`LOGIN CREATEDB`, not a superuser) owns the dev database `tradivo`
+and creates the test databases. Its password lives only in user-secrets (`ConnectionStrings:Tradivo`)
+and the user-level `TRADIVO_TEST_DB` environment variable. `pg_dump`/`pg_restore` come from the
+PostgreSQL 17 install's `bin` folder.
 
 The solution doesn't exist until the scaffold ticket runs. Until then these commands describe the target layout.
 

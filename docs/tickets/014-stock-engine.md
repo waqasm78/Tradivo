@@ -39,7 +39,7 @@ INV-1, INV-2, INV-3, INV-4; `CLAUDE.md` Stock, Money and costing; §8 Concurrenc
 
 ## Required tests
 - Unit (Domain.Tests): the average calculator over the worked, fractional and repeating examples; zero-quantity and negative-cost inbound rejected.
-- Integration (Data.Tests, Testcontainers): the full worked-example sequence asserting every row's `QuantityAfter`, `AverageCostAfter` and `Value` exactly.
+- Integration (Data.Tests, PostgreSQL): the full worked-example sequence asserting every row's `QuantityAfter`, `AverageCostAfter` and `Value` exactly.
 - Integration: outbound beyond stock → rejected, no rows written; two outbound lines of the same product that together exceed stock → rejected.
 - Integration, **concurrency**: balance 1; two parallel transactions each post out 1. Exactly one succeeds, the other gets `stock.insufficient`, and the final quantity is 0.
 - Integration, concurrency: 10 parallel inbounds at different costs give the same final average as the serial order they actually committed in (recompute from the movements).

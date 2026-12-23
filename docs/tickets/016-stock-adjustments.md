@@ -26,7 +26,7 @@ INV-6, INV-7, INV-4, DOC-1, DOC-2, DOC-5, DOC-6; §7 P&L `StockWriteOffs`.
 - [ ] UI: list with status/reason filters, editor, and a "Post" action visible only with `Stock.AdjustPost`. Values are visible only with `Costs.View`.
 
 ## Required tests
-- Integration (Testcontainers): both examples with exact balances and values.
+- Integration (PostgreSQL): both examples with exact balances and values.
 - Integration: zero-stock increase without cost rejected; with cost accepted; cost on a non-zero-balance line rejected.
 - Integration: Storekeeper can save a draft but gets 403 on post; Manager posts.
 - Integration: decrease beyond stock rejected and no number consumed.

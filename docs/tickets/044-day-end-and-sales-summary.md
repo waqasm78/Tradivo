@@ -27,7 +27,7 @@ Show each shift's expected vs counted cash, and summarize sales by day, cashier,
 - [ ] Needs `Reports.Sales`. Storekeeper and Cashier get 403. Uses `Asia/Karachi` business dates.
 
 ## Required tests
-- Integration (PostgreSQL, Testcontainers): the worked shift example through the real POS, receipt and expense use cases; exact decimals.
+- Integration (PostgreSQL): the worked shift example through the real POS, receipt and expense use cases; exact decimals.
 - Integration: a sale at `2026-12-31T19:30:00Z` is in the 2027-01-01 summary.
 - Integration: a card refund leaves expected cash unchanged; a written-off exception is listed but not counted.
 - Integration: authorization by role.

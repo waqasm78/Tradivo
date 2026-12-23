@@ -25,7 +25,7 @@ IDN-1, IDN-2; `CLAUDE.md` Security standards.
 - [ ] No password, hash or security stamp appears in logs. A test captures the log sink during sign-in.
 
 ## Required tests
-- Integration (Web.Tests, Testcontainers): sign-in success; wrong password; 5 failures → locked → correct password still rejected; lockout ends after 15 minutes with a fake time provider.
+- Integration (Web.Tests, PostgreSQL): sign-in success; wrong password; 5 failures → locked → correct password still rejected; lockout ends after 15 minutes with a fake time provider.
 - Integration: deactivated user is rejected; `MustChangePassword` redirect; setup page 404 once a user exists; setup rejected from a non-local address.
 - Integration: rate limit returns 429 on the 11th attempt within a minute.
 - Unit: password validator accepts 10 chars and rejects 9.

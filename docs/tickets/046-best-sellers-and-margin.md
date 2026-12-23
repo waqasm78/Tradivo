@@ -23,7 +23,7 @@ Show which products sell most and earn most, for any period.
 - [ ] Needs `Reports.Financial`. Cashier and Storekeeper get 403.
 
 ## Required tests
-- Integration (PostgreSQL, Testcontainers): the 042 worked dataset gives the exact product A row.
+- Integration (PostgreSQL): the 042 worked dataset gives the exact product A row.
 - Integration: a two-product dataset, where the totals equal the P&L terms (cross-check with 042's query).
 - Integration: a product with sales fully returned shows margin "—" without a division error; time-zone boundary.
 - Integration: authorization by role.

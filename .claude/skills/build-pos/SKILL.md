@@ -65,8 +65,8 @@ ask again. Only an explicit approval ("approved", "yes, go ahead") sets `status:
 
 Write `docs/plan.md` (`status: draft`) with phases in dependency order. A sound default:
 
-0. Scaffold: solution, projects, `global.json`, `Directory.Packages.props`, docker compose,
-   tool manifest, test projects with Testcontainers, a passing smoke test
+0. Scaffold: solution, projects, `global.json`, `Directory.Packages.props`,
+   tool manifest, test projects with the shared PostgreSQL test fixture, a passing smoke test
 1. Foundation: Identity, roles/permissions, audit log, settings, locations
 2. Catalog: products, units and conversions, barcodes, prices, Excel import
 3. Inventory core: movements, balances, weighted average, adjustments, opening stock

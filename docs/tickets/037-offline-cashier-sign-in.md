@@ -29,7 +29,7 @@ POS-2 (offline), IDN-1, IDN-4, POS-9, AUD-1
 
 ## Required tests
 - Unit: PIN verifier accepts the correct PIN and rejects a wrong one; lockout after 5 failures and unlock after 15 minutes (fake clock).
-- Integration (PostgreSQL, Testcontainers): the sync payload has no plaintext PIN or password hash; inactive, locked and non-`Pos.Sell` users are excluded; a PIN change appears in the next delta.
+- Integration (PostgreSQL): the sync payload has no plaintext PIN or password hash; inactive, locked and non-`Pos.Sell` users are excluded; a PIN change appears in the next delta.
 - Browser (Playwright): go offline → sign in with the correct PIN succeeds and the wrong one fails; go online → the queued audit entries appear on the server.
 - Integration: a revoked device's sync request gets 401/403, and the till clears the cache.
 

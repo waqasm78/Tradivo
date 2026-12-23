@@ -21,7 +21,7 @@ RPT-2, §7
 - [ ] A 50,000-row stock valuation exports in ≤ 10 s and is streamed to the response, not buffered as a string.
 
 ## Required tests
-- Integration (PostgreSQL, Testcontainers): for each report, the exported file read back with ClosedXML
+- Integration (PostgreSQL): for each report, the exported file read back with ClosedXML
   matches the report query result cell by cell with exact decimals (use the 042–046 worked datasets).
 - Integration: cells are numeric type, not strings.
 - Integration: authorization by role on each export endpoint.

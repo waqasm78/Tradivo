@@ -25,7 +25,7 @@ PAR-1, PAR-7, §3 glossary (`Party`, `Customer`, `Supplier`, `WalkInCustomer`), 
 
 ## Required tests
 - Unit: party invariants (empty name, negative credit limit, walk-in immutability).
-- Integration (PostgreSQL via Testcontainers): create/edit/deactivate round-trip; walk-in seeded once and survives a re-run of migrations; audit entry written in the same transaction; duplicate-phone warning.
+- Integration (PostgreSQL): create/edit/deactivate round-trip; walk-in seeded once and survives a re-run of migrations; audit entry written in the same transaction; duplicate-phone warning.
 - Integration (Web): 403 for a Cashier on create; 403 when changing a credit limit without `Credit.Override`.
 
 ## Out of scope

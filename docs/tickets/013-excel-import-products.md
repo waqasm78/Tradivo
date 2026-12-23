@@ -25,7 +25,7 @@ IMP-1, IMP-2, IMP-3, IMP-4, IMP-7; CAT-1–7 validation; `CLAUDE.md` Security (u
 - [ ] Requires `Import.Run`. Validating and previewing 50,000 rows takes ≤ 60 s.
 
 ## Required tests
-- Integration (Web.Tests, Testcontainers): happy path creates 3 products with 2 units each; re-import with a changed price updates 1 price and audits it.
+- Integration (Web.Tests, PostgreSQL): happy path creates 3 products with 2 units each; re-import with a changed price updates 1 price and audits it.
 - Integration: one bad row among 1,000 → preview shows it with row/column; nothing applied.
 - Integration: `.xlsx`-named text file rejected; 10 MB + 1 byte rejected; 50,001 rows rejected.
 - Integration: duplicate barcode within the file reported on both rows; hash mismatch on confirm rejected.
