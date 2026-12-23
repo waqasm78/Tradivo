@@ -56,7 +56,8 @@ tests/Tradivo.*.Tests       one test project per src project; Data/Web use real 
 
 **Money and costing**
 - Money is `decimal` everywhere, never `float`/`double`. DB types: money `numeric(18,2)`,
-  unit cost `numeric(18,4)`, quantity `numeric(18,3)`. Single currency per installation.
+  unit cost `numeric(18,4)`, quantity `numeric(18,3)`,
+  unit conversion factor `numeric(18,6)`. Single currency per installation.
 - Rounding happens in one shared helper (`MidpointRounding.AwayFromZero`), at line level, then totals.
 - Weighted average costing per product per location:
   `newAvg = (oldQty*oldAvg + inQty*inCost) / (oldQty + inQty)`, recalculated on every inbound movement.
@@ -78,7 +79,7 @@ tests/Tradivo.*.Tests       one test project per src project; Data/Web use real 
 - Offline bills post at sync time. If stock is insufficient the bill goes to the `SyncException`
   queue, unposted, until a manager fixes stock and posts it. The stock rule has no exceptions.
 - Offline bills keep the till's sale time as business date; COGS uses the average at posting.
-- Offline sales are cash only (credit needs a live balance) unless `docs/prd.md` decides otherwise.
+- Offline sales take any immediate payment method but never credit (credit needs a live balance).
 - A printed receipt is final on the till too; corrections happen after sync via return/reversal.
 
 **Data and time**
