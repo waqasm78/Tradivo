@@ -288,7 +288,7 @@ Let *period* be `[from, to]` inclusive, by business date. Reversals count on the
 | Audit | AUD-1..2 |
 | Security | `CLAUDE.md` security standards. Device tokens are revocable. HTTPS on the LAN |
 | Usability | POS works keyboard/scanner-only. Back office works at 1366×768 |
-| Deployment | One server PC on the shop LAN (Windows), PostgreSQL 17, app as a Windows service; tills are Chrome/Edge PWAs |
+| Deployment | One server PC on the shop LAN (Windows), PostgreSQL 19, app as a Windows service; tills are Chrome/Edge PWAs |
 
 ## 9. Open questions
 

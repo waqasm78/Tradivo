@@ -23,7 +23,7 @@ architecture and commands in `CLAUDE.md`. No business features.
 - [ ] `Directory.Packages.props` with central versions. Only free, permissively licensed packages: Npgsql.EntityFrameworkCore.PostgreSQL, Microsoft.EntityFrameworkCore.Design, Serilog.AspNetCore, xunit.v3, Shouldly, NSubstitute, Microsoft.AspNetCore.Mvc.Testing. No container packages; PostgreSQL runs natively (`CLAUDE.md`).
 - [ ] `.editorconfig` (file-scoped namespaces, 4-space indent, `var` preferences) and `.gitignore` (bin, obj, `.env`, `*.user`, backups folder, `.vs`).
 - [ ] `.gitattributes` with `* text=auto eol=lf` (except `*.cmd`/`*.bat`/`*.ps1` as `eol=crlf`) so line endings stay consistent.
-- [ ] `docs/dev-setup.md`: install PostgreSQL 17 on Windows, then create the `tradivo_dev` role (`LOGIN CREATEDB`, not superuser) and the `tradivo` database. Set `ConnectionStrings:Tradivo` with `dotnet user-secrets` and set the user-level `TRADIVO_TEST_DB` environment variable. Passwords appear only as `<placeholder>`.
+- [ ] `docs/dev-setup.md`: install PostgreSQL 19 on Windows, then create the `tradivo_dev` role (`LOGIN CREATEDB`, not superuser) and the `tradivo` database. Set `ConnectionStrings:Tradivo` with `dotnet user-secrets` and set the user-level `TRADIVO_TEST_DB` environment variable. Passwords appear only as `<placeholder>`.
 - [ ] `.config/dotnet-tools.json` with `dotnet-ef` (10.x); `dotnet tool restore` succeeds.
 - [ ] The Web connection string key is `ConnectionStrings:Tradivo`, read from user-secrets in Development and environment variables otherwise. No connection string with a password in any committed file.
 - [ ] `GET /health` returns 200 `Healthy` when PostgreSQL is reachable and 503 when it isn't.

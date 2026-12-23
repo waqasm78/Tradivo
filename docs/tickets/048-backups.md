@@ -26,7 +26,7 @@ ADM-1, ADM-2, ADM-4, AUD-1
 
 ## Required tests
 - Unit: scheduling with a fake clock (runs at the time; catch-up after 24 h); retention pruning keeps 30 and ignores foreign files; argument builder never contains the password.
-- Integration (PostgreSQL): a real `pg_dump` (PostgreSQL 17 client tools required on
+- Integration (PostgreSQL): a real `pg_dump` (PostgreSQL 19 client tools required on
   PATH; if missing, the test **fails** with a clear message, never skips) produces a restorable file > 0 bytes.
 - Integration: concurrent "back up now" requests → one runs; authorization (Manager can run, Cashier 403).
 - Integration: a forced failure (bad path) records failure and audit; logs contain no password.

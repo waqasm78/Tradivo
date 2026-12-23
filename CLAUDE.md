@@ -12,11 +12,11 @@ Run `/build-pos` to create or continue them.
 
 ## Stack (free tools only)
 
-- .NET 10 SDK (pinned in `global.json`), C# latest, ASP.NET Core, EF Core + Npgsql, PostgreSQL 17
+- .NET 10 SDK (pinned in `global.json`), C# latest, ASP.NET Core, EF Core + Npgsql, PostgreSQL 19
 - Back office: Blazor Server (interactive server render mode)
 - POS till: Blazor WebAssembly PWA (works offline), talks to the server over a versioned HTTP API
 - Auth: ASP.NET Core Identity, role + policy based authorization
-- Excel: ClosedXML. Logging: Serilog. Tests: xUnit, Shouldly, NSubstitute, local PostgreSQL 17
+- Excel: ClosedXML. Logging: Serilog. Tests: xUnit, Shouldly, NSubstitute, local PostgreSQL 19
 - PostgreSQL runs natively on Windows (no Docker/WSL on this machine), as a Windows service on port 5432
 - Licence trap: MediatR 13+, AutoMapper 15+, FluentAssertions 8+, EPPlus and MassTransit 9+ are
   commercial. Use plain handlers, manual mapping, Shouldly and ClosedXML instead. Check the licence
@@ -136,7 +136,7 @@ dotnet ef migrations add <Name> -p src/Tradivo.Data -s src/Tradivo.Web
 Local database: role `tradivo_dev` (`LOGIN CREATEDB`, not a superuser) owns the dev database `tradivo`
 and creates the test databases. Its password lives only in user-secrets (`ConnectionStrings:Tradivo`)
 and the user-level `TRADIVO_TEST_DB` environment variable. `pg_dump`/`pg_restore` come from the
-PostgreSQL 17 install's `bin` folder.
+PostgreSQL 19 install's `bin` folder.
 
 The solution doesn't exist until the scaffold ticket runs. Until then these commands describe the target layout.
 

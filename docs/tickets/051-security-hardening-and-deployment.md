@@ -24,7 +24,7 @@ service on the shop's server PC.
 - [ ] Logs roll daily with 30-day retention. A redaction test proves passwords, PINs, tokens and connection strings never reach logs.
 - [ ] The app runs as a Windows service (`UseWindowsService`). PowerShell install/uninstall scripts exist.
 - [ ] `docs/deployment.md` covers:
-  - installing PostgreSQL 17
+  - installing PostgreSQL 19
   - a least-privilege app DB user (not superuser) and a separate migration user
   - the backup folder
   - the firewall rule
